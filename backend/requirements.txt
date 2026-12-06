@@ -6,3 +6,4 @@ joblib
 pydantic
 python-dotenv
 google-genai
+huggingface_hub

@@ -63,3 +63,7 @@ Thumbs.db
 # OS files
 $RECYCLE.BIN/
 node_modules/
+deployment_artifacts/
+# LocalTaste deployment artifacts
+data/processed/
+models/*.pkl
