@@ -15,4 +15,7 @@ TFIDF_VECTORIZER_PATH = MODELS_DIR / "tfidf_vectorizer.pkl"
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
-CORS_ORIGINS = ["http://localhost:5173"]
+CORS_ORIGINS = [
+    "http://localhost:5173",
+    "https://local-taste-ten.vercel.app",
+]
