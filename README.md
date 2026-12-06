@@ -64,8 +64,9 @@ Web Application
 
 The application follows a frontend-backend architecture. The React frontend communicates with the FastAPI backend through REST API requests. The backend processes requests using the recommendation engine, sentiment classifier, and stored data artifacts.
 
- Architecture Diagram
-![alt text](Architecture Diagram.png)
+## Architecture Diagram
+
+![LocalTaste Architecture](./Architecture%20Diagram.png)
 ```
 
 5. Repository Structure
