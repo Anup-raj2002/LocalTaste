@@ -1,286 +1,356 @@
-LocalTaste
-A locality-aware restaurant recommendation and review sentiment analysis system built with machine learning.
+Local Taste:An AI-Powered Restaurant Recommendation and Sentiment Analysis Platform
 
-Overview
-LocalTaste combines two machine learning components:
+LocalTaste is a machine learning-based restaurant discovery platform designed to help users find restaurants based on their food preferences and understand customer opinions through sentiment analysis.
 
-Restaurant recommender – ranks restaurants in a selected locality according to similarity with a user's preferred cuisines.
+The application combines content-based recommendation techniques, machine learning-based sentiment classification, and a web interface to provide an interactive restaurant discovery experience.
 
-Review sentiment classifier – predicts whether a restaurant review is positive or negative.
+Live Application: https://local-taste-ten.vercel.app/
 
-The project uses a content-based recommender with TF-IDF and K-Nearest Neighbours (KNN), and a Complement Naive Bayes classifier for sentiment analysis. A FastAPI backend exposes the models through REST endpoints, while a React + Vite frontend presents the results.
+Backend API: https://localtaste-api.onrender.com
+1. Project Overview
 
-Features
-Locality-based restaurant filtering.
+Finding restaurants that match individual food preferences can be challenging when dealing with large restaurant datasets and varying customer reviews.
 
-Cuisine similarity ranking using TF-IDF and cosine distance.
+LocalTaste addresses this problem through two primary capabilities:
 
-Top-K restaurant recommendations.
+- **Restaurant Recommendation:** Uses TF-IDF-based feature representation and K-Nearest Neighbors (KNN) to identify restaurants based on user preferences.
+- **Sentiment Analysis:** Uses a trained Naive Bayes classification model to analyze text and classify customer sentiment.
 
-Sentiment prediction for customer reviews.
+The platform provides an interactive interface where users can discover restaurants and explore sentiment predictions.
+2. Key Features
 
-Deduplicated restaurant and review data.
+ Restaurant Recommendation
 
-FastAPI endpoints for recommendations and sentiment analysis.
+- Content-based restaurant recommendation.
+- TF-IDF feature extraction for restaurant information.
+- KNN-based similarity search.
+- Locality-aware recommendations.
+- Universal city-level recommendation fallback.
+- Restaurant discovery through natural-language preferences.
 
-SQLite database containing cleaned project data.
+Sentiment Analysis
 
-React + Vite frontend.
+- Machine learning-based sentiment classification.
+- Text-based sentiment prediction.
+- Pre-trained Naive Bayes model.
+- Dedicated sentiment analysis interface.
 
-Saved trained models and vectorizers using Joblib.
+Web Application
 
-Dataset
-The project uses the Zomato Bangalore Restaurants Dataset from Kaggle.
+- React-based frontend.
+- FastAPI backend.
+- REST API communication.
+- Responsive user interface.
+- Separate restaurant discovery and sentiment analysis experiences.
 
-The raw dataset contains 51,717 rows and 17 columns, including restaurant names, locations, cuisines, ratings, votes, approximate cost, restaurant type, popular dishes, and customer reviews.
+ 3. Technology Stack
 
-Processed data
-Dataset	Before	After	Reduction
-Restaurants	41,654	9,245	77.8%
-Labelled reviews	1,025,753	108,858	89.4%
-Duplicate listings were removed using the (name, locality) key. This prevents nearly identical restaurant entries and reviews from appearing across both training and testing data.
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, Vite |
+| Styling | CSS |
+| Backend | Python, FastAPI |
+| Machine Learning | Scikit-learn |
+| Recommendation | TF-IDF, K-Nearest Neighbors |
+| Sentiment Analysis | Naive Bayes |
+| Database | SQLite |
+| Model Storage | Pickle |
+| Artifact Hosting | Hugging Face |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
+| Version Control | Git, GitHub |
 
-Machine Learning Components
-Restaurant recommender
-The recommender follows these steps:
+4. System Architecture
 
-Restaurant cuisine fields are cleaned and converted into TF-IDF vectors.
+The application follows a frontend-backend architecture. The React frontend communicates with the FastAPI backend through REST API requests. The backend processes requests using the recommendation engine, sentiment classifier, and stored data artifacts.
 
-Restaurants are grouped by locality.
+ Architecture Diagram
+![alt text](Architecture Diagram.png)
+```
 
-A separate KNN model is maintained for each locality.
+5. Repository Structure
 
-The user's cuisine preference or previously liked restaurants are converted into the same TF-IDF representation.
-
-Cosine distance is used to measure cuisine similarity.
-
-Restaurants are ranked and the top-K results are returned.
-
-This content-based approach avoids the cold-start problem associated with collaborative filtering when user-rating history is limited.
-
-Sentiment classifier
-Review sentiment labels are derived from star ratings:
-
-Rating >= 4: positive.
-
-Rating <= 2: negative.
-
-Ratings from 2.5 to 3.5: excluded as ambiguous.
-
-The final labelled dataset contains 108,858 reviews:
-
-81,162 positive reviews.
-
-27,696 negative reviews.
-
-The data is split using an 80/20 stratified split with random_state=42. Reviews are transformed using TF-IDF with up to 10,000 features, English stop-word removal, and a minimum document frequency of 5.
-
-Two Naive Bayes models were compared:
-
-MultinomialNB baseline.
-
-ComplementNB selected model.
-
-ComplementNB was selected because it achieved much higher negative-class recall, which is useful for identifying genuine complaints despite a small reduction in overall accuracy.
-
-Metric	MultinomialNB	ComplementNB
-Accuracy	92.38%	92.33%
-Weighted precision	92.46%	92.72%
-Weighted recall	92.38%	92.33%
-Weighted F1-score	92.08%	92.45%
-Negative-class precision	94%	82%
-Negative-class recall	75%	90%
-Negative-class F1-score	0.83	0.86
-System Architecture
-text
-User
-  |
-  v
-React + Vite Frontend
-  |
-  v
-FastAPI Backend
-  |----------------------|
-  v                      v
-Recommendation API       Sentiment API
-  |                      |
-  v                      v
-TF-IDF + KNN              TF-IDF + ComplementNB
-  |                      |
-  v                      v
-SQLite restaurant data   Saved Joblib model/vectorizer
-API Endpoints
-POST /api/recommend
-Returns restaurants that are similar to the user's selected restaurants or cuisine preference within a locality.
-
-Example request:
-
-json
-{
-  "locality": "Banashankari",
-  "liked_names": ["Jalsa"],
-  "top_k": 5
-}
-Example response:
-
-json
-[
-  {
-    "name": "BOX8 - Desi Meals",
-    "cuisines": "North Indian, Mughlai, Fast Food",
-    "similarity": 0.833
-  },
-  {
-    "name": "Vaishali Deluxe",
-    "cuisines": "North Indian, Chinese",
-    "similarity": 0.475
-  }
-]
-POST /api/sentiment
-Predicts the sentiment of a customer review using the trained Complement Naive Bayes model.
-
-Example request:
-
-json
-{
-  "review": "The food was excellent and the service was very quick."
-}
-Example response:
-
-json
-{
-  "sentiment": "positive"
-}
-Project Structure
-The exact structure may vary depending on the implementation, but the project is organized around the following components:
-
-text
+```text
 LocalTaste/
-├── backend/              # FastAPI application and API routes
-├── frontend/             # React + Vite user interface
-├── data/                 # Cleaned restaurant and review data
-├── models/               # Saved ML models and vectorizers
-├── notebooks/            # Data exploration and experiments
-├── scripts/              # Preprocessing and training scripts
-├── requirements.txt      # Python dependencies
+│
+├── backend/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── ...
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── api.js
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── index.css
+│   ├── package.json
+│   └── vite.config.js
+│
+├── data/
+│   └── processed/
+│       └── localtaste.db
+│
+├── models/
+│   ├── sentiment_model.pkl
+│   └── tfidf_vectorizer.pkl
+│
+├── download_artifacts.py
+├── upload_artifacts.py
+├── .gitignore
 └── README.md
-Installation
-Prerequisites
-Python 3.9 or later.
+```
 
-Node.js and npm.
+The database and trained model artifacts are hosted separately in a Hugging Face dataset repository to avoid storing large binary files directly in Git.
 
-A local SQLite installation or Python's built-in SQLite support.
+6. Local Installation and Setup
+ Prerequisites
 
-The Zomato Bangalore Restaurants Dataset.
+Install the following:
 
-Clone the repository
-bash
+- Python 3.10 or later
+- Node.js and npm
+- Git
+
+Step 1: Clone the Repository
+
+```bash
 git clone https://github.com/Anup-raj2002/LocalTaste.git
 cd LocalTaste
-Set up the Python environment
-bash
-python -m venv .venv
-Activate the environment on Linux or macOS:
+```
 
-bash
-source .venv/bin/activate
-Activate the environment on Windows:
+Step 2: Set Up the Backend
 
-powershell
-.venv\Scripts\activate
-Install the Python dependencies:
+Create a virtual environment:
 
-bash
-pip install -r requirements.txt
-Install frontend dependencies
-bash
+```bash
+python -m venv venv
+```
+
+Activate it using Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install backend dependencies:
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+Step 3: Download Required Artifacts
+
+LocalTaste uses a SQLite database and pre-trained machine learning artifacts hosted on Hugging Face.
+
+Set the Hugging Face access token:
+
+```powershell
+$env:HF_TOKEN="your_huggingface_read_token"
+```
+
+Download the required artifacts:
+
+```bash
+python download_artifacts.py
+```
+
+The script downloads and verifies:
+
+- `localtaste.db`
+- `sentiment_model.pkl`
+- `tfidf_vectorizer.pkl`
+
+The Hugging Face token must have read access to the artifact repository.
+
+Step 4: Start the Backend
+
+From the project root:
+
+```bash
+uvicorn main:app --app-dir backend --reload
+```
+
+The backend will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+FastAPI documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+Step 5: Set Up the Frontend
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
-cd ..
-Running the Project
-Start the backend
-From the project root, run:
+```
 
-bash
-uvicorn backend.main:app --reload
-The FastAPI service should be available at:
+Start the development server:
 
-text
-http://127.0.0.1:8000
-Interactive API documentation is available at:
-
-text
-http://127.0.0.1:8000/docs
-Start the frontend
-bash
-cd frontend
+```bash
 npm run dev
-Open the local URL displayed by Vite in your browser.
+```
 
-Training the Models
-A typical training workflow is:
+The frontend will be available at:
 
-Load the raw Kaggle dataset.
+```text
+http://localhost:5173
+```
 
-Clean ratings, cost, cuisine, and locality fields.
+ 7. API Endpoints
 
-Parse the stringified reviews_list field using ast.literal_eval().
+The application exposes REST API endpoints through FastAPI.
 
-Explode the reviews into individual records.
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/parse-and-recommend` | Processes user preferences and generates restaurant recommendations. |
+| POST | `/api/sentiment` | Performs sentiment classification on input text. |
 
-Repair corrupted text using ftfy.
+Restaurant Recommendation
 
-Deduplicate restaurants and reviews.
+Request:
 
-Derive positive and negative sentiment labels.
+```json
+{
+  "text": "I want affordable North Indian food in Bangalore"
+}
+```
 
-Train the recommender and sentiment classifier.
+Endpoint:
 
-Evaluate both Naive Bayes variants.
+```text
+POST /api/parse-and-recommend
+```
 
-Save the selected model and vectorizer with Joblib.
+Sentiment Classification
 
-Example command pattern:
+Request:
 
-bash
-python scripts/preprocess.py
-python scripts/train.py
-Update these commands if the project uses different script names.
+```json
+{
+  "text": "The food was excellent and the service was great"
+}
+```
 
-Reproducibility
-The sentiment classifier uses:
+Endpoint:
 
-Stratified 80/20 train-test split.
+```text
+POST /api/sentiment
+```
 
-random_state=42.
+For interactive API testing, visit `/docs` on the running backend.
 
-The same TF-IDF transformation for training and inference.
+8. Machine Learning Components
 
-Saved model artifacts for later predictions.
+Restaurant Recommendation System
 
-Limitations
-Recommendations are based on cuisine text and locality, not user behaviour or historical ratings.
+The recommendation engine uses a content-based approach.
 
-The sentiment labels are inferred from star ratings and may not always reflect the actual wording of a review.
+1. Restaurant information is represented using textual features.
+2. TF-IDF converts text into numerical feature vectors.
+3. KNN identifies similar restaurants based on feature similarity.
+4. Locality-aware filtering helps generate geographically relevant recommendations.
+5. A universal city-level KNN provides a fallback when locality-specific recommendations are unavailable.
 
-Neutral reviews are excluded from training because ratings from 2.5 to 3.5 are treated as ambiguous.
+The system uses the processed restaurant dataset stored in SQLite.
 
-The dataset is specific to Bangalore restaurants and may contain outdated listings.
+Sentiment Analysis
 
-Similarity scores indicate cuisine similarity, not guaranteed food quality.
+The sentiment analysis component uses a trained Naive Bayes classification model.
 
-Future Improvements
-Add user profiles and collaborative filtering when sufficient interaction data becomes available.
+1. Receives user-provided text.
+2. Transforms text using the saved TF-IDF vectorizer.
+3. Passes the feature representation to the trained classifier.
+4. Returns the predicted sentiment through the API.
 
-Include restaurant ratings, cost, votes, and opening status in the ranking model.
+The trained model and vectorizer are loaded from the stored artifacts during backend initialization.
 
-Add a neutral sentiment class.
+9. Deployment
 
-Compare ComplementNB with Logistic Regression, Linear SVM, and transformer-based models.
+LocalTaste is deployed using separate frontend and backend hosting services.
 
-Add model monitoring and periodic retraining.
+Frontend Deployment
 
-Improve API validation, authentication, and deployment configuration.
+Platform: Vercel
 
-Deploy the backend and frontend using Docker or a cloud platform.
+Production URL: https://local-taste-ten.vercel.app/
+
+Configuration:
+
+| Setting | Value |
+|---|---|
+| Framework | Vite |
+| Root Directory | `frontend` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+
+Environment variable:
+
+```env
+VITE_API_URL=https://localtaste-api.onrender.com/api
+```
+
+Backend Deployment
+
+Platform: Render
+
+Production URL: https://localtaste-api.onrender.com
+
+Build command:
+
+```bash
+pip install -r backend/requirements.txt && python download_artifacts.py
+```
+
+Start command:
+
+```bash
+uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT
+```
+
+Required environment variable:
+
+```env
+HF_TOKEN=your_huggingface_read_token
+```
+
+The backend downloads its database and model artifacts during the build process.
+
+10. Artifact Management
+
+Large project artifacts are maintained separately from the GitHub source repository.
+
+Hugging Face Dataset Repository:
+
+https://huggingface.co/datasets/anupraj2002/localtaste-artifacts
+
+The repository stores:
+
+- Processed SQLite restaurant database.
+- Trained sentiment classification model.
+- TF-IDF vectorizer.
+
+The `upload_artifacts.py` script supports uploading artifacts, while `download_artifacts.py` retrieves the files required for application execution and deployment.
+
+Access to the private dataset repository requires an appropriate Hugging Face token.
+
+11. Future Improvements
+
+Potential improvements include:
+
+- Enhanced natural-language preference extraction.
+- More advanced recommendation algorithms.
+- Improved personalization using user interaction history.
+- Expanded sentiment classification and evaluation.
+- Recommendation performance optimization.
+- Additional restaurant and review datasets.
