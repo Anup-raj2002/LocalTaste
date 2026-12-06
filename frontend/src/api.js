@@ -1,4 +1,5 @@
-const BASE_URL = "http://127.0.0.1:8000/api";
+
+const BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
 
 export async function parseAndRecommend(text) {
   const res = await fetch(`${BASE_URL}/parse-and-recommend`, {
@@ -6,6 +7,7 @@ export async function parseAndRecommend(text) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text }),
   });
+
   return res.json();
 }
 
@@ -15,5 +17,6 @@ export async function classifySentiment(text) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text }),
   });
+
   return res.json();
 }
