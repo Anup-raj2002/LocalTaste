@@ -1,49 +1,36 @@
-Local Taste:An AI-Powered Restaurant Recommendation and Sentiment Analysis Platform
+LocalTaste – Restaurant Recommendation and Sentiment Analysis Platform
 
-LocalTaste is a machine learning-based restaurant discovery platform designed to help users find restaurants based on their food preferences and understand customer opinions through sentiment analysis.
+LocalTaste is a machine learning-based restaurant discovery platform that helps users find restaurants based on food preferences and locality. It also provides sentiment analysis to classify opinions expressed in restaurant reviews.
 
-The application combines content-based recommendation techniques, machine learning-based sentiment classification, and a web interface to provide an interactive restaurant discovery experience.
+The application combines content-based recommendation techniques, machine learning-based sentiment classification, and a web interface.
 
-Live Application: https://local-taste-ten.vercel.app/
+**Live Application:** https://local-taste-ten.vercel.app/
 
-Backend API: https://localtaste-api.onrender.com
-1. Project Overview
+**Backend API:** https://localtaste-api.onrender.com
 
-Finding restaurants that match individual food preferences can be challenging when dealing with large restaurant datasets and varying customer reviews.
+Features
 
-LocalTaste addresses this problem through two primary capabilities:
-
-- **Restaurant Recommendation:** Uses TF-IDF-based feature representation and K-Nearest Neighbors (KNN) to identify restaurants based on user preferences.
-- **Sentiment Analysis:** Uses a trained Naive Bayes classification model to analyze text and classify customer sentiment.
-
-The platform provides an interactive interface where users can discover restaurants and explore sentiment predictions.
-2. Key Features
-
- Restaurant Recommendation
-
-- Content-based restaurant recommendation.
+Restaurant Recommendation
+- Content-based restaurant recommendations.
 - TF-IDF feature extraction for restaurant information.
-- KNN-based similarity search.
-- Locality-aware recommendations.
-- Universal city-level recommendation fallback.
-- Restaurant discovery through natural-language preferences.
+- K-Nearest Neighbors (KNN) for similarity-based recommendations.
+- Locality-aware restaurant discovery.
+- City-level recommendation fallback when locality-specific results are unavailable.
+- Natural-language food preference input.
 
 Sentiment Analysis
-
 - Machine learning-based sentiment classification.
-- Text-based sentiment prediction.
-- Pre-trained Naive Bayes model.
-- Dedicated sentiment analysis interface.
+- TF-IDF text vectorization.
+- Trained Naive Bayes classifier.
+- Sentiment predictions for user-provided text.
 
 Web Application
-
 - React-based frontend.
 - FastAPI backend.
 - REST API communication.
-- Responsive user interface.
-- Separate restaurant discovery and sentiment analysis experiences.
+- Separate interfaces for restaurant recommendations and sentiment analysis.
 
- 3. Technology Stack
+Technology Stack
 
 | Component | Technologies |
 |---|---|
@@ -54,76 +41,93 @@ Web Application
 | Recommendation | TF-IDF, K-Nearest Neighbors |
 | Sentiment Analysis | Naive Bayes |
 | Database | SQLite |
-| Model Storage | Pickle |
-| Artifact Hosting | Hugging Face |
+| Artifact Storage | Hugging Face |
 | Frontend Deployment | Vercel |
 | Backend Deployment | Render |
 | Version Control | Git, GitHub |
 
-4. System Architecture
+System Architecture
 
-The application follows a frontend-backend architecture. The React frontend communicates with the FastAPI backend through REST API requests. The backend processes requests using the recommendation engine, sentiment classifier, and stored data artifacts.
+The React frontend communicates with the FastAPI backend through REST API requests. The backend processes recommendation and sentiment-analysis requests using the corresponding machine learning components and stored artifacts.
 
-## Architecture Diagram
+![LocalTaste System Architecture](./Architecture%20Diagram.png)
 
-![LocalTaste Architecture](./Architecture%20Diagram.png)
-```
-
-5. Repository Structure
+Repository Structure
 
 ```text
 LocalTaste/
-│
 ├── backend/
-│   ├── main.py
-│   ├── requirements.txt
-│   └── ...
-│
 ├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── api.js
-│   │   ├── App.jsx
-│   │   ├── App.css
-│   │   └── index.css
-│   ├── package.json
-│   └── vite.config.js
-│
-├── data/
-│   └── processed/
-│       └── localtaste.db
-│
-├── models/
-│   ├── sentiment_model.pkl
-│   └── tfidf_vectorizer.pkl
-│
-├── download_artifacts.py
-├── upload_artifacts.py
+├── scripts/
 ├── .gitignore
-└── README.md
+├── Architecture Diagram.png
+├── README.md
+├── app.py
+├── baseline_results.csv
+├── download_artifacts.py
+├── explore.py
+├── fix_text.py
+├── package-lock.json
+├── package.json
+├── recommender.py
+└── upload_artifacts.py
 ```
 
-The database and trained model artifacts are hosted separately in a Hugging Face dataset repository to avoid storing large binary files directly in Git.
+The SQLite database and trained machine learning artifacts are hosted separately on Hugging Face rather than being stored directly in the GitHub repository.
 
-6. Local Installation and Setup
+Machine Learning Components
+
+1. Restaurant Recommendation
+
+The recommendation system follows a content-based approach:
+
+1. Restaurant information is represented using textual features.
+2. TF-IDF converts the text into numerical feature vectors.
+3. K-Nearest Neighbors identifies similar restaurants.
+4. Locality-aware filtering helps provide geographically relevant recommendations.
+5. A city-level recommendation fallback is used when locality-specific recommendations are unavailable.
+
+The processed restaurant data is stored in an SQLite database.
+
+2. Sentiment Analysis
+
+The sentiment analysis component uses a trained Naive Bayes classifier.
+
+1. Receives text entered by the user.
+2. Transforms the text using the saved TF-IDF vectorizer.
+3. Passes the transformed features to the trained classifier.
+4. Returns the predicted sentiment through the API.
+
+API Endpoints
+
+The FastAPI backend exposes the following endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/parse-and-recommend` | Processes user preferences and returns restaurant recommendations. |
+| POST | `/api/sentiment` | Classifies sentiment from input text. |
+
+Interactive API documentation is available at:
+
+https://localtaste-api.onrender.com/docs
+
+Local Installation and Setup
+
  Prerequisites
-
-Install the following:
 
 - Python 3.10 or later
 - Node.js and npm
 - Git
+- Hugging Face access token with read permission for the artifact repository
 
-Step 1: Clone the Repository
+1. Clone the Repository
 
 ```bash
 git clone https://github.com/Anup-raj2002/LocalTaste.git
 cd LocalTaste
 ```
 
-Step 2: Set Up the Backend
+2. Set Up the Backend
 
 Create a virtual environment:
 
@@ -131,43 +135,43 @@ Create a virtual environment:
 python -m venv venv
 ```
 
-Activate it using Windows PowerShell:
+Activate it on Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-Install backend dependencies:
+Install the dependencies:
 
 ```bash
 pip install -r backend/requirements.txt
 ```
 
-Step 3: Download Required Artifacts
+ 3. Download Required Artifacts
 
-LocalTaste uses a SQLite database and pre-trained machine learning artifacts hosted on Hugging Face.
+LocalTaste requires a processed SQLite database and trained machine learning artifacts hosted on Hugging Face.
 
-Set the Hugging Face access token:
+Set your Hugging Face read token in PowerShell:
 
 ```powershell
 $env:HF_TOKEN="your_huggingface_read_token"
 ```
 
-Download the required artifacts:
+Download the artifacts:
 
 ```bash
 python download_artifacts.py
 ```
 
-The script downloads and verifies:
+The download script retrieves the required files:
 
 - `localtaste.db`
 - `sentiment_model.pkl`
 - `tfidf_vectorizer.pkl`
 
-The Hugging Face token must have read access to the artifact repository.
+**Note:** Access to the private Hugging Face dataset repository is required to download these files.
 
-Step 4: Start the Backend
+ 4. Start the Backend
 
 From the project root:
 
@@ -175,118 +179,35 @@ From the project root:
 uvicorn main:app --app-dir backend --reload
 ```
 
-The backend will be available at:
+Backend URL:
 
-```text
 http://127.0.0.1:8000
-```
 
-FastAPI documentation:
+API documentation:
 
-```text
 http://127.0.0.1:8000/docs
-```
 
-Step 5: Set Up the Frontend
+ 5. Set Up the Frontend
 
 Open another terminal:
 
 ```bash
 cd frontend
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-The frontend will be available at:
+Frontend URL:
 
-```text
 http://localhost:5173
-```
 
- 7. API Endpoints
+Deployment
 
-The application exposes REST API endpoints through FastAPI.
+LocalTaste uses separate hosting platforms for the frontend and backend.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/parse-and-recommend` | Processes user preferences and generates restaurant recommendations. |
-| POST | `/api/sentiment` | Performs sentiment classification on input text. |
+ Frontend – Vercel
 
-Restaurant Recommendation
-
-Request:
-
-```json
-{
-  "text": "I want affordable North Indian food in Bangalore"
-}
-```
-
-Endpoint:
-
-```text
-POST /api/parse-and-recommend
-```
-
-Sentiment Classification
-
-Request:
-
-```json
-{
-  "text": "The food was excellent and the service was great"
-}
-```
-
-Endpoint:
-
-```text
-POST /api/sentiment
-```
-
-For interactive API testing, visit `/docs` on the running backend.
-
-8. Machine Learning Components
-
-Restaurant Recommendation System
-
-The recommendation engine uses a content-based approach.
-
-1. Restaurant information is represented using textual features.
-2. TF-IDF converts text into numerical feature vectors.
-3. KNN identifies similar restaurants based on feature similarity.
-4. Locality-aware filtering helps generate geographically relevant recommendations.
-5. A universal city-level KNN provides a fallback when locality-specific recommendations are unavailable.
-
-The system uses the processed restaurant dataset stored in SQLite.
-
-Sentiment Analysis
-
-The sentiment analysis component uses a trained Naive Bayes classification model.
-
-1. Receives user-provided text.
-2. Transforms text using the saved TF-IDF vectorizer.
-3. Passes the feature representation to the trained classifier.
-4. Returns the predicted sentiment through the API.
-
-The trained model and vectorizer are loaded from the stored artifacts during backend initialization.
-
-9. Deployment
-
-LocalTaste is deployed using separate frontend and backend hosting services.
-
-Frontend Deployment
-
-Platform: Vercel
-
-Production URL: https://local-taste-ten.vercel.app/
-
-Configuration:
+**Live URL:** https://local-taste-ten.vercel.app/
 
 | Setting | Value |
 |---|---|
@@ -301,11 +222,8 @@ Environment variable:
 VITE_API_URL=https://localtaste-api.onrender.com/api
 ```
 
-Backend Deployment
-
-Platform: Render
-
-Production URL: https://localtaste-api.onrender.com
+ Backend – Render
+Live URL: https://localtaste-api.onrender.com
 
 Build command:
 
@@ -325,33 +243,31 @@ Required environment variable:
 HF_TOKEN=your_huggingface_read_token
 ```
 
-The backend downloads its database and model artifacts during the build process.
+The backend downloads the required database and model artifacts during the build process.
 
-10. Artifact Management
+Artifact Management
 
-Large project artifacts are maintained separately from the GitHub source repository.
+Large binary artifacts are maintained separately from the GitHub source repository.
 
-Hugging Face Dataset Repository:
-
+Hugging Face Dataset: 
 https://huggingface.co/datasets/anupraj2002/localtaste-artifacts
 
-The repository stores:
+The dataset repository contains:
 
 - Processed SQLite restaurant database.
-- Trained sentiment classification model.
+- Trained Naive Bayes sentiment model.
 - TF-IDF vectorizer.
 
-The `upload_artifacts.py` script supports uploading artifacts, while `download_artifacts.py` retrieves the files required for application execution and deployment.
+The project includes two scripts for artifact management:
 
-Access to the private dataset repository requires an appropriate Hugging Face token.
+- `upload_artifacts.py` – uploads project artifacts to Hugging Face.
+- `download_artifacts.py` – downloads the required artifacts for local execution and deployment.
 
-11. Future Improvements
+Future Improvements
 
-Potential improvements include:
-
-- Enhanced natural-language preference extraction.
-- More advanced recommendation algorithms.
-- Improved personalization using user interaction history.
-- Expanded sentiment classification and evaluation.
-- Recommendation performance optimization.
-- Additional restaurant and review datasets.
+- Evaluate recommendation quality using ranking-based metrics.
+- Compare recommendation performance against a popularity-based baseline.
+- Experiment with additional recommendation algorithms.
+- Improve natural-language preference extraction.
+- Expand sentiment classification evaluation.
+- Incorporate user interaction history for personalized recommendations.
